@@ -1,0 +1,51 @@
+{% extends "guest/guest.html" %} {% block title %} Report a Bug {% endblock %}
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/guest/report.css') }}"
+/>
+
+<section class="container reveal-bottom">
+    <h2 class="reveal-bottom" style="transition-delay: 0.1s">Report a Bug</h2>
+    <p class="reveal-bottom" style="transition-delay: 0.2s">
+        If you've encountered a bug or issue with our application, please let us
+        know by filling out the form below.
+    </p>
+
+    <form
+        id="bugReportForm"
+        class="form-container reveal-bottom"
+        style="transition-delay: 0.3s"
+        enctype="multipart/form-data"
+    >
+        <div class="input-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="input-group">
+            <label for="description">Bug Description</label>
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                required
+            ></textarea>
+        </div>
+
+        <div class="dropbox">
+            <i class="fa-brands fa-dropbox"></i>
+            <span>Attach image if applicable</span>
+            <input type="file" id="fileInput" name="file" accept="image/*" />
+        </div>
+        <button type="submit" class="submit-btn">Submit Report</button>
+    </form>
+</section>
+
+{% endblock %}

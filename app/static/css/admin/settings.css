@@ -1,0 +1,91 @@
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.top h2 {
+    font-size: 24px;
+    color: #000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+}
+
+.settings-card {
+    background-color: var(--white-color);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.settings-column h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.settings-card input,
+.settings-card textarea,
+.custom-select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    color: var(--text-color);
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    background-color: #f9fafb;
+}
+
+.settings-card textarea {
+    resize: none;
+}
+
+.settings-card input:focus,
+.settings-card textarea:focus,
+.custom-select:focus {
+    border-color: var(--main-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.btn-save-settings {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--main-color);
+    border: none;
+    border-radius: 12px;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white-color);
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        transform 0.1s;
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.2);
+}
+
+.btn-save-settings:hover {
+    background-color: var(--main-color-hover);
+    transform: translateY(-2px);
+}

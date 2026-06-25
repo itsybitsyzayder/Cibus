@@ -1,0 +1,171 @@
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.top h2 {
+    font-size: 24px;
+    color: #000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 25px;
+    background-color: var(--white-color);
+    border: 1px solid #d1d5db;
+    border-radius: 25px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.filter-btn:hover {
+    background-color: #f3f4f6;
+}
+
+.export-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 40px;
+    background-color: #0b5fb4;
+    border: none;
+    border-radius: 25px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 8px rgba(11, 95, 180, 0.3);
+}
+
+.export-btn:hover {
+    background-color: #094b8e;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.card {
+    padding: 20px 25px;
+    display: flex;
+    gap: 15px;
+    border-radius: 12px;
+    flex: 1;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    color: var(--white-color);
+}
+
+.card-red {
+    background-color: #ef4444;
+}
+.card-blue {
+    background-color: #3b82f6;
+}
+.card-green {
+    background-color: #10b981;
+}
+.card-yellow {
+    background-color: #eab308;
+}
+
+.card .icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.card i {
+    font-size: 20px;
+}
+
+.card .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.card .card-content h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.card .card-content p {
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.charts-section {
+    width: 100%;
+}
+
+.chart-container {
+    background-color: transparent;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.chart-header h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+.chart-header i {
+    position: absolute;
+    right: 0;
+    color: #6b7280;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.line-canvas {
+    height: 350px;
+}
+
+.pie-canvas {
+    height: 300px;
+    display: flex;
+    justify-content: center;
+}

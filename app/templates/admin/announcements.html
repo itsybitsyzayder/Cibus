@@ -1,0 +1,234 @@
+{% extends "admin/admin.html" %} {% block title %} Announcements {% endblock %}
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin/announcements.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h2>Make Announcements</h2>
+</section>
+
+<section class="announcement-form reveal-bottom" style="transition-delay: 0.1s">
+    <div class="form-card">
+        <h3>Write us</h3>
+        <form id="announcementForm">
+            <div class="form-row">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="annSubject"
+                        placeholder="Subject"
+                        required
+                    />
+                </div>
+                <div class="input-group">
+                    <select id="annType" class="custom-select" required>
+                        <option value="" disabled selected>
+                            Announcement Type
+                        </option>
+                        <option value="standard">Standard Announcement</option>
+                        <option value="alert">Broadcast Alert</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <textarea
+                    id="annMessage"
+                    rows="6"
+                    placeholder="Message"
+                    required
+                ></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-send">Send</button>
+                <button type="button" class="btn-clear" id="clearFormBtn">
+                    Clear Form
+                </button>
+                <button type="submit" class="btn-draft" id="draftBtn">
+                    Save Draft
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="history-header reveal-bottom" style="transition-delay: 0.2s">
+    <h2>Announcement History</h2>
+    <div style="display: flex; gap: 10px">
+        <select id="typeFilter" class="filter-dropdown">
+            <option value="all">All Types</option>
+            <option value="standard announcement">Standard</option>
+            <option value="broadcast alert">Alert</option>
+        </select>
+        <select id="statusFilter" class="filter-dropdown">
+            <option value="all">All Statuses</option>
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+        </select>
+    </div>
+</section>
+
+<table class="reveal-bottom" style="transition-delay: 0.3s">
+    <thead>
+        <tr>
+            <th>Date Sent</th>
+            <th>Type</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ann in announcements %}
+        <tr
+            data-type="{{ ann.type | lower }}"
+            data-status="{{ ann.status | lower }}"
+        >
+            <td>
+                {{ ann.sent_at.strftime('%Y-%m-%d %I:%M %p') if ann.sent_at else
+                '---' }}
+            </td>
+
+            <td>{{ ann.type }}</td>
+            <td>{{ ann.subject }}</td>
+            <td class="status-{{ ann.status | lower }}">{{ ann.status }}</td>
+            <td class="table-actions">
+                <button
+                    class="icon-btn view btn-view-announcement"
+                    data-subject="{{ ann.subject }}"
+                    data-type="{{ ann.type }}"
+                    data-message="{{ ann.message | escape }}"
+                >
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+                <button
+                    class="icon-btn edit btn-edit-announcement"
+                    data-id="{{ ann.announcement_id }}"
+                    data-subject="{{ ann.subject }}"
+                    data-type="{{ 'alert' if ann.type == 'Broadcast Alert' else 'standard' }}"
+                    data-status="{{ ann.status }}"
+                    data-message="{{ ann.message | escape }}"
+                >
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No announcements sent yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<section class="paginations reveal-bottom" style="transition-delay: 0.4s">
+    <button class="prev-btn">Previous</button>
+    <span class="page-info">Page 1</span>
+    <button class="next-btn">Next</button>
+</section>
+
+<div class="modal-overlay" id="viewAnnouncementModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left">View Announcement</h3>
+        <form>
+            <div class="input-group" style="margin-bottom: 15px">
+                <label>Subject</label>
+                <input
+                    type="text"
+                    value="Petrang Allyssa"
+                    readonly
+                    style="background-color: #f9fafb"
+                />
+            </div>
+            <div class="input-group" style="margin-bottom: 15px">
+                <label>Type</label>
+                <input
+                    type="text"
+                    value="Standard Announcement"
+                    readonly
+                    style="background-color: #f9fafb"
+                />
+            </div>
+            <div class="input-group">
+                <label>Message</label>
+                <textarea
+                    rows="6"
+                    readonly
+                    style="
+                        background-color: #f9fafb;
+                        padding: 12px 16px;
+                        border: 1px solid #d1d5db;
+                        border-radius: 10px;
+                        font-family: &quot;Inter&quot;, sans-serif;
+                        font-size: 14px;
+                        outline: none;
+                        resize: none;
+                        width: 100%;
+                    "
+                >
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.</textarea
+                >
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="editAnnModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left">Edit Announcement</h3>
+        <form id="editAnnForm">
+            <input type="hidden" id="editAnnId" />
+            <div class="input-group">
+                <label>Subject</label>
+                <input type="text" id="editAnnSubject" required />
+            </div>
+            <div class="input-group">
+                <label>Type</label>
+                <select id="editAnnType" class="custom-select" required>
+                    <option value="standard">Standard Announcement</option>
+                    <option value="alert">Broadcast Alert</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Message</label>
+                <textarea
+                    id="editAnnMessage"
+                    rows="4"
+                    style="
+                        padding: 12px 16px;
+                        border: 1px solid #d1d5db;
+                        border-radius: 10px;
+                        font-family: &quot;Inter&quot;, sans-serif;
+                        font-size: 14px;
+                        outline: none;
+                        resize: none;
+                        width: 100%;
+                    "
+                    required
+                ></textarea>
+            </div>
+            <div class="input-group">
+                <label>Status</label>
+                <select id="editAnnStatus" class="custom-select" required>
+                    <option value="Draft">Save as Draft</option>
+                    <option value="Published">Publish Now</option>
+                </select>
+            </div>
+            <button
+                type="submit"
+                class="btn-primary"
+                style="width: 100%; margin-top: 15px"
+            >
+                Save Changes
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin/announcements.js') }}"></script>
+
+{% endblock %}

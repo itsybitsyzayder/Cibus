@@ -1,0 +1,81 @@
+{% extends "user/user.html" %} {% block title %} Report a Bug | Cibus {%
+endblock %} {% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/user/report_bug.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h1>Report a Bug</h1>
+</section>
+
+<section class="container reveal-bottom" style="transition-delay: 0.1s">
+    <p class="description-text">
+        Encountered an issue with Cibus? Let us know!
+    </p>
+
+    <form
+        id="userBugReportForm"
+        class="form-container"
+        enctype="multipart/form-data"
+    >
+        <div class="input-row">
+            <div class="input-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ current_user.full_name }}"
+                    readonly
+                    style="
+                        background-color: #f3f4f6;
+                        cursor: not-allowed;
+                        color: #6b7280;
+                    "
+                    required
+                />
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ current_user.email }}"
+                    readonly
+                    style="
+                        background-color: #f3f4f6;
+                        cursor: not-allowed;
+                        color: #6b7280;
+                    "
+                    required
+                />
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="description">Bug Description</label>
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Please describe the bug or issue in detail..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="dropbox">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Attach a screenshot if applicable (Optional)</span>
+            <input type="file" id="fileInput" name="file" accept="image/*" />
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Bug Report</button>
+    </form>
+</section>
+
+<script src="{{ url_for('static', filename='js/user/report_bug.js') }}"></script>
+{% endblock %}

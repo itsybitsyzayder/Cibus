@@ -1,0 +1,107 @@
+{% extends "guest/guest.html" %} {% block title %} Help {% endblock %} {% block
+content %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/guest/help.css') }}"
+/>
+
+<h2 class="reveal-bottom">Frequently Asked Questions</h2>
+
+<section class="questions">
+    <div class="question reveal-right" style="transition-delay: 0.1s">
+        <h3>What is Cibus?</h3>
+        <p>
+            Cibus is a food waste management system designed to help households
+            track their food inventory, monitor expiry dates, and reduce food
+            waste through data-driven insights and recommendations.
+        </p>
+        <i class="fa-solid fa-angle-right"></i>
+    </div>
+
+    <div class="question reveal-right" style="transition-delay: 0.2s">
+        <h3>How does Cibus work?</h3>
+        <p>
+            Cibus allows users to input their food items, track expiry dates,
+            and log waste. The system provides analytics and recommendations to
+            help users make informed decisions about their food consumption and
+            reduce waste.
+        </p>
+        <i class="fa-solid fa-angle-right"></i>
+    </div>
+
+    <div class="question reveal-right" style="transition-delay: 0.3s">
+        <h3>Is Cibus free to use?</h3>
+        <p>
+            Cibus is completely free to use for all users. We believe in making
+            food waste reduction accessible to everyone.
+        </p>
+        <i class="fa-solid fa-angle-right"></i>
+    </div>
+
+    <div class="question reveal-right" style="transition-delay: 0.4s">
+        <h3>How can I contact support?</h3>
+        <p>
+            You can contact our support team by emailing support@cibus.com or
+            using the contact form on our website. We are here to help with any
+            questions or issues you may have.
+        </p>
+        <i class="fa-solid fa-angle-right"></i>
+    </div>
+
+    <div class="question reveal-right" style="transition-delay: 0.5s">
+        <h3>Can I use Cibus on multiple devices?</h3>
+        <p>
+            Yes, Cibus is a web-based application that can be accessed from any
+            device with an internet connection. Simply log in to your account to
+            access your food inventory and data from anywhere.
+        </p>
+        <i class="fa-solid fa-angle-right"></i>
+    </div>
+</section>
+
+<h2 class="reveal-bottom" style="margin-top: 60px">How to Use Cibus</h2>
+
+<section class="steps-container">
+    <div class="step-card reveal-bottom" style="transition-delay: 0.1s">
+        <div class="step-number">1</div>
+        <h3>Create an Account</h3>
+        <p>
+            Sign up for a free Cibus account to start tracking your food
+            inventory and reducing waste.
+        </p>
+    </div>
+    <div class="step-card reveal-bottom" style="transition-delay: 0.2s">
+        <div class="step-number">2</div>
+        <h3>Add Food Inventory</h3>
+        <p>
+            Input your purchased food items, specifying categories, quantities,
+            and exact expiry dates.
+        </p>
+    </div>
+    <div class="step-card reveal-bottom" style="transition-delay: 0.3s">
+        <div class="step-number">3</div>
+        <h3>Track Expiry Dates</h3>
+        <p>
+            Keep an eye on the dashboard and expiry tracker to see which items
+            need to be consumed soon.
+        </p>
+    </div>
+    <div class="step-card reveal-bottom" style="transition-delay: 0.4s">
+        <div class="step-number">4</div>
+        <h3>Log Consumption</h3>
+        <p>
+            When you use or discard an item, log it in the system. Cibus will
+            accurately track your patterns over time.
+        </p>
+    </div>
+    <div class="step-card reveal-bottom" style="transition-delay: 0.5s">
+        <div class="step-number">5</div>
+        <h3>View AI Insights</h3>
+        <p>
+            Check your analytics and generate custom AI recommendations to
+            improve your daily eating habits and save money.
+        </p>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "user/user.html" %} {% block title %} Expiry Tracker {% endblock %}
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/user/expiry_tracker.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h1>Expiry Tracker</h1>
+    <div class="search-filter">
+        <section
+            class="search-filter reveal-bottom"
+            style="transition-delay: 0.1s"
+        >
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="trackerSearch"
+                    placeholder="Search food items..."
+                />
+            </div>
+            <select id="categoryFilter" class="filter-dropdown">
+                <option value="all">All Categories</option>
+            </select>
+        </section>
+    </div>
+</section>
+
+<section class="expiring-soon reveal-bottom" style="transition-delay: 0.2s">
+    <div class="header">
+        <div class="divider expiring-divider"></div>
+        <h2>Expiring Soon</h2>
+        <div class="divider expiring-divider"></div>
+    </div>
+
+    <div
+        class="cards"
+        style="flex-wrap: wrap; justify-content: flex-start; gap: 20px"
+    >
+        {% for item in expiring_soon %}
+        <div
+            class="card reveal-bottom tracker-card"
+            data-days="{{ item.days_left }}"
+            style="
+                transition-delay: 0.1s;
+                width: calc(25% - 15px);
+                min-width: 250px;
+            "
+        >
+            <img
+                src="{{ url_for('static', filename='images/vegetables.jpg') }}"
+                alt="Food Sample"
+            />
+            <div class="food-info">
+                <div class="food-title-row">
+                    <span class="food-name">{{ item.name }}</span> |
+                    <span class="category"
+                        >{{ item.category.name if item.category else 'Unknown'
+                        }}</span
+                    >
+                </div>
+                <span class="expiry-info" style="color: var(--yellow-color)">
+                    {% if item.days_left == 0 %} Expires Today {% else %}
+                    Expires in {{ item.days_left }} days {% endif %}
+                </span>
+            </div>
+        </div>
+        {% else %}
+        <p
+            style="
+                text-align: center;
+                width: 100%;
+                padding: 20px;
+                color: var(--placeholder-color);
+            "
+        >
+            You have no items expiring soon!
+        </p>
+        {% endfor %}
+    </div>
+</section>
+
+<section
+    class="expired-items reveal-bottom"
+    style="transition-delay: 0.4s; margin-top: 40px"
+>
+    <div class="header">
+        <div class="divider expired-divider"></div>
+        <h2>Expired Items</h2>
+        <div class="divider expired-divider"></div>
+    </div>
+
+    <div
+        class="cards"
+        style="flex-wrap: wrap; justify-content: flex-start; gap: 20px"
+    >
+        {% for item in expired_items %}
+        <div
+            class="card reveal-bottom tracker-card"
+            style="
+                transition-delay: 0.1s;
+                width: calc(25% - 15px);
+                min-width: 250px;
+            "
+        >
+            <img
+                src="{{ url_for('static', filename='images/foodsample.jpg') }}"
+                alt="Food Sample"
+            />
+            <div class="food-info">
+                <div class="food-title-row">
+                    <span class="food-name">{{ item.name }}</span> |
+                    <span class="category"
+                        >{{ item.category.name if item.category else 'Unknown'
+                        }}</span
+                    >
+                </div>
+                <span class="expiry-info"
+                    >Expired {{ item.days_left | abs }} days ago</span
+                >
+            </div>
+        </div>
+        {% else %}
+        <p
+            style="
+                text-align: center;
+                width: 100%;
+                padding: 20px;
+                color: var(--placeholder-color);
+            "
+        >
+            No expired items found. Great job!
+        </p>
+        {% endfor %}
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/user/expiry_tracker.js') }}"></script>
+{% endblock %}

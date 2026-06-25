@@ -1,0 +1,238 @@
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-bottom {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.active,
+.reveal-right.active,
+.reveal-bottom.active {
+    opacity: 1;
+    transform: translate(0);
+}
+
+.cards {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.card {
+    padding: 30px;
+    display: flex;
+    gap: 30px;
+    border-radius: 16px;
+    flex: 1;
+    align-items: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-blue {
+    background-color: #3b82f6;
+}
+
+.card-yellow {
+    background-color: #f59e0b;
+}
+
+.card-red {
+    background-color: #ef4444;
+}
+
+.card i {
+    color: var(--white-color);
+    font-size: 55px;
+}
+
+.card .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: "Poppins", sans-serif;
+}
+
+.card .card-content h2 {
+    color: var(--white-color);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card .card-content p {
+    color: var(--white-color);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.card .card-content .info {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.card .card-content .info i {
+    font-size: 14px;
+}
+
+.card .card-content .info p {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.tracker {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.tracker-header h2 {
+    font-family: "Poppins", sans-serif;
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.tracker-header span {
+    font-family: "Inter", sans-serif;
+    color: #3b82f6;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: text-decoration 0.2s;
+}
+
+.tracker-header span:hover {
+    text-decoration: underline;
+}
+
+.tracker .countdown,
+.tracker .expiring-soon {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cards-tracker {
+    display: flex;
+    gap: 20px;
+    height: 100%;
+}
+
+.card-tracker {
+    background-color: var(--white-color);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    flex: 1;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card-tracker:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card-tracker img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.card-tracker-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-tracker-content p {
+    color: var(--text-color);
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+.card-tracker-content p b {
+    font-weight: 600;
+}
+
+.card-tracker-content .status {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.red-status {
+    color: #ef4444;
+}
+
+.charts {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.chart-container {
+    background-color: var(--white-color);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 30px;
+    flex: 1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-container h2 {
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 300px !important;
+}

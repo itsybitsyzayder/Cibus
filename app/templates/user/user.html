@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            {% block title %}{% endblock %} | {{system_settings.system_name}}
+        </title>
+        <link
+            rel="shortcut icon"
+            href="{{ url_for('static', filename='images/logo.png') }}"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/user/style.css') }}"
+        />
+        <script
+            src="https://kit.fontawesome.com/cfba8e65a0.js"
+            crossorigin="anonymous"
+        ></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <aside>
+            <div class="logo">
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="Logo"
+                />
+                <h1>{{system_settings.system_name | lower}}</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="{{ url_for('user_routes.dashboard') }}">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('user_routes.analytics') }}">
+                            <i class="fa-solid fa-gauge"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('user_routes.food_inventory') }}">
+                            <i class="fa-solid fa-bowl-food"></i>
+                            <span>Food Inventory</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('user_routes.waste_logs') }}">
+                            <i class="fa-solid fa-dumpster"></i>
+                            <span>Waste Log</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('user_routes.expiry_tracker') }}">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Expiry Tracker</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('user_routes.recommendations') }}">
+                            <i class="fa-solid fa-thumbs-up"></i>
+                            <span>Recommendations</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('user_routes.customer_service') }}">
+                            <i class="fa-solid fa-headphones"></i>
+                            <span>Customer Service</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('user_routes.report_bug') }}">
+                            <i class="fa-solid fa-bug"></i>
+                            <span>Report a Bug</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sign-out">
+                <a href="{{ url_for('auth_routes.logout') }}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <header>
+            <i class="fa-solid fa-bars" id="menu-toggle"></i>
+            <div class="buttons">
+                <div
+                    style="position: relative; cursor: pointer"
+                    id="notification-wrapper"
+                    data-latest-id="{{ recent_announcements[0].announcement_id if recent_announcements else 0 }}"
+                >
+                    <i class="fa-solid fa-bell" id="notification-bell"></i>
+                    {% if recent_announcements and recent_announcements|length >
+                    0 %}
+                    <span
+                        id="notif-dot"
+                        style="
+                            position: absolute;
+                            top: -2px;
+                            right: -2px;
+                            width: 10px;
+                            height: 10px;
+                            background-color: var(--red-color);
+                            border-radius: 50%;
+                            border: 2px solid var(--white-color);
+                            pointer-events: none;
+                        "
+                    ></span>
+                    {% endif %}
+                </div>
+                <div class="notification-dropdown" id="notification-dropdown">
+                    <div class="notif-header">Announcements</div>
+                    {% for ann in recent_announcements %}
+                    <div
+                        class="notif-item {% if ann.type == 'Broadcast Alert' %}alert-item{% endif %} {% if not ann.is_read %}unread-item{% endif %}"
+                        data-id="{{ ann.id }}"
+                    >
+                        <strong>{{ ann.subject }}</strong><br />
+                        <span>{{ ann.type }}</span>
+                    </div>
+                    {% else %}
+                    <div class="notif-item">No new announcements.</div>
+                    {% endfor %}
+                    <div class="see-more" id="openNotificationsModal">
+                        See all notifications
+                    </div>
+                </div>
+                {% if current_user and current_user.profile_picture and
+                current_user.profile_picture != 'default.png' %}
+                <img
+                    src="{{ url_for('static', filename='uploads/profiles/' + current_user.profile_picture) }}"
+                    id="profile-trigger"
+                    style="
+                        width: 35px;
+                        height: 35px;
+                        border-radius: 50%;
+                        cursor: pointer;
+                        object-fit: cover;
+                    "
+                />
+                {% else %}
+                <i
+                    class="fa-solid fa-circle-user"
+                    id="profile-trigger"
+                    style="font-size: 28px; cursor: pointer"
+                ></i>
+                {% endif %}
+                <p>{{ current_user.full_name if current_user else '' }}</p>
+            </div>
+        </header>
+
+        <main>{% block content %} {% endblock %}</main>
+
+        <footer>
+            <div class="information">
+                <div class="logo">
+                    <img
+                        src="{{ url_for('static', filename='images/logo.png') }}"
+                        alt="Logo"
+                    />
+                    <h2>{{system_settings.system_name}}</h2>
+                </div>
+                <p class="description">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+                <div class="socials">
+                    <a href=""><i class="fa-brands fa-facebook"></i></a>
+                    <a href=""><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href=""><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <p class="copyright">
+                    &copy; 2026 {{system_settings.system_name}}. All rights
+                    reserved.
+                </p>
+            </div>
+
+            <div class="links">
+                <div class="footer-columns">
+                    <div class="quick-links footer-col">
+                        <h1>Quick Links</h1>
+                        <nav>
+                            <ul>
+                                <li>
+                                    <a
+                                        href="{{ url_for('user_routes.dashboard') }}"
+                                        >Dashboard</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('user_routes.food_inventory') }}"
+                                        >Food Inventory</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('user_routes.waste_logs') }}"
+                                        >Waste Logs</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('user_routes.expiry_tracker') }}"
+                                        >Expiry Tracker</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('user_routes.analytics') }}"
+                                        >Analytics</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('user_routes.recommendations') }}"
+                                        >Recommendations</a
+                                    >
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <div class="contact footer-col">
+                        <h1>Contact</h1>
+                        <nav>
+                            <ul>
+                                <li>
+                                    <a
+                                        href="{{ url_for('user_routes.customer_service') }}"
+                                        >Contact</a
+                                    >
+                                </li>
+                                <li>
+                                    <a href="#" id="openFeedback">Feedback</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="terms">
+                    <nav>
+                        <ul>
+                            <li>
+                                <a href="#" id="openPrivacy">Privacy Policy</a>
+                            </li>
+                            <li>
+                                <a href="#" id="openTerms">Terms of Service</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </footer>
+
+        <div class="modal-overlay" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>ACCOUNT SETTINGS</h2>
+                    <div class="modal-user">
+                        <span class="user-initials"
+                            >{{ session.get('full_name')[0] | upper }}</span
+                        >
+                        <span class="user-name"
+                            >{{ session.get('full_name') }}</span
+                        >
+                    </div>
+                    <i class="fa-solid fa-xmark close-modal"></i>
+                </div>
+                <div class="modal-body">
+                    <form id="profileUpdateForm" enctype="multipart/form-data">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input
+                                type="text"
+                                id="profName"
+                                name="full_name"
+                                value="{{ session.get('full_name') }}"
+                                required
+                            />
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input
+                                type="email"
+                                id="profEmail"
+                                name="email"
+                                value="{{ session.get('email') }}"
+                                required
+                            />
+                        </div>
+
+                        <div class="modal-actions">
+                            <button
+                                type="button"
+                                class="btn-outline"
+                                id="forgotPasswordLink"
+                            >
+                                <i class="fa-solid fa-lock"></i> Change Password
+                            </button>
+                            <label class="btn-outline" style="cursor: pointer">
+                                <i class="fa-solid fa-upload"></i> Upload
+                                Picture
+                                <input
+                                    type="file"
+                                    name="profile_picture"
+                                    accept="image/*"
+                                    style="display: none"
+                                />
+                            </label>
+                        </div>
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="saveProfileBtn"
+                        >
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="sendCodeModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Enter your email
+                </h3>
+                <form id="sendCodeForm">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" required />
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Send Code
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="verificationModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Enter the code sent to your email.
+                </h3>
+                <form id="verificationForm">
+                    <div class="code-inputs">
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Enter Code
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="resetPasswordModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Change your password
+                </h3>
+                <form id="resetPasswordForm">
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" required />
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Reset Password
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="successModal">
+            <div class="modal-box">
+                <i
+                    class="fa-solid fa-xmark close-modal"
+                    id="closeSuccessModal"
+                ></i>
+                <h3
+                    class="modal-title"
+                    style="text-align: left; margin-bottom: 10px"
+                >
+                    Successfully changed password
+                </h3>
+                <p class="modal-description">
+                    Your password has been changed successfully! You may now
+                    login with your new password.
+                </p>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="feedbackModal">
+            <div class="modal-box feedback-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="feedback-title">Share your feedback</h3>
+                <p class="feedback-description">
+                    We read every response and use it to improve.
+                </p>
+
+                <div class="star-rating">
+                    <i class="fa-regular fa-star" data-value="1"></i>
+                    <i class="fa-regular fa-star" data-value="2"></i>
+                    <i class="fa-regular fa-star" data-value="3"></i>
+                    <i class="fa-regular fa-star" data-value="4"></i>
+                    <i class="fa-regular fa-star" data-value="5"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="privacyModal">
+            <div class="modal-box legal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Privacy Policy
+                </h3>
+                <div class="legal-content">
+                    <h4>1. Information We Collect</h4>
+                    <p>
+                        At Cibus, we collect information that you provide
+                        directly to us, such as when you create an account,
+                        update your profile, use our interactive features, or
+                        communicate with us. This may include your name, email
+                        address, and food inventory data.
+                    </p>
+
+                    <h4>2. How We Use Your Information</h4>
+                    <p>
+                        We use the information we collect to provide, maintain,
+                        and improve our services, as well as to develop new
+                        features. Your data helps us generate personalized
+                        analytics and recommendations to reduce food waste.
+                    </p>
+
+                    <h4>3. Information Sharing and Disclosure</h4>
+                    <p>
+                        We do not share your personal information with third
+                        parties except as described in this policy, such as with
+                        vendors, consultants, and other service providers who
+                        need access to such information to carry out work on our
+                        behalf.
+                    </p>
+
+                    <h4>4. Data Security</h4>
+                    <p>
+                        We take reasonable measures to help protect information
+                        about you from loss, theft, misuse, unauthorized access,
+                        disclosure, alteration, and destruction.
+                    </p>
+
+                    <h4>5. Contact Us</h4>
+                    <p>
+                        If you have any questions about this Privacy Policy,
+                        please contact us at cibuscompany@gmail.com.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="termsModal">
+            <div class="modal-box legal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Terms of Service
+                </h3>
+                <div class="legal-content">
+                    <h4>1. Acceptance of Terms</h4>
+                    <p>
+                        By accessing or using the Cibus platform, you agree to
+                        be bound by these Terms. If you do not agree to all the
+                        terms and conditions, then you may not access the
+                        service.
+                    </p>
+
+                    <h4>2. User Accounts</h4>
+                    <p>
+                        You are responsible for safeguarding the password that
+                        you use to access the service and for any activities or
+                        actions under your password. You agree not to disclose
+                        your password to any third party.
+                    </p>
+
+                    <h4>3. Acceptable Use</h4>
+                    <p>
+                        You agree not to use the service to post or transmit any
+                        material which is or may be infringing on intellectual
+                        property rights, harassing, threatening, false,
+                        misleading, or otherwise unlawful.
+                    </p>
+
+                    <h4>4. Termination</h4>
+                    <p>
+                        We may terminate or suspend access to our service
+                        immediately, without prior notice or liability, for any
+                        reason whatsoever, including without limitation if you
+                        breach the Terms.
+                    </p>
+
+                    <h4>5. Changes to Terms</h4>
+                    <p>
+                        We reserve the right, at our sole discretion, to modify
+                        or replace these Terms at any time. What constitutes a
+                        material change will be determined at our sole
+                        discretion.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="notificationsModal">
+            <div class="modal-box" style="max-width: 600px; padding: 30px">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3
+                    class="modal-title"
+                    style="text-align: left; margin-bottom: 20px"
+                >
+                    All Notifications
+                </h3>
+                <div class="notifications-list">
+                    {% for notif in all_notifications %}
+                    <div
+                        class="notif-full-item {% if not notif.is_read %}unread{% endif %}"
+                        data-id="{{ notif.id }}"
+                    >
+                        <div class="notif-content">
+                            <div
+                                style="
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                "
+                            >
+                                {% if not notif.is_read %}
+                                <span class="unread-dot"></span>
+                                {% endif %}
+                                <strong
+                                    class="notif-subject {% if notif.type == 'Broadcast Alert' %}alert-text{% endif %}"
+                                    >{{ notif.subject }}</strong
+                                >
+                            </div>
+                            <span class="notif-type">{{ notif.type }}</span>
+                            <p class="notif-msg">{{ notif.message }}</p>
+                            <span class="notif-date"
+                                >{{ notif.sent_at.strftime('%b %d, %Y %I:%M %p')
+                                }}</span
+                            >
+                        </div>
+                        <button
+                            class="delete-notif-btn"
+                            data-id="{{ notif.id }}"
+                            title="Delete Notification"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    {% else %}
+                    <p
+                        style="
+                            text-align: center;
+                            color: var(--placeholder-color);
+                            padding: 20px;
+                        "
+                    >
+                        You have no notifications.
+                    </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <script src="{{ url_for('static', filename='js/user/index.js') }}"></script>
+    </body>
+</html>

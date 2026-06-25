@@ -1,0 +1,94 @@
+{% extends "user/user.html" %} {% block title %} Waste Logs {% endblock %} {%
+block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/user/waste_logs.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h1>Waste Logs</h1>
+    <div class="search-filter">
+        <section
+            class="search-filter reveal-bottom"
+            style="transition-delay: 0.1s"
+        >
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="logSearch"
+                    placeholder="Search food items or categories..."
+                />
+            </div>
+            <select id="categoryFilter" class="filter-dropdown">
+                <option value="all">All Categories</option>
+            </select>
+        </section>
+    </div>
+</section>
+
+<table class="reveal-bottom" style="transition-delay: 0.2s">
+    <thead>
+        <tr>
+            <th>Food Item</th>
+            <th>Category</th>
+            <th>Quantity Logged</th>
+            <th>Food Left</th>
+            <th>Action Taken</th>
+            <th>Logged Date</th>
+        </tr>
+    </thead>
+    <tbody id="wasteLogsTableBody">
+        {% for log in logs %}
+        <tr class="log-row">
+            <td class="food-name" style="font-weight: 600">
+                {{ log.food_name }}
+            </td>
+            <td class="food-category">{{ log.category }}</td>
+            <td>
+                {{ log.qty_logged }}
+                <span style="color: #6b7280; font-size: 11px"
+                    >({{ log.weight_logged }})</span
+                >
+            </td>
+            <td>
+                {{ log.qty_left }}
+                <span style="color: #6b7280; font-size: 11px"
+                    >({{ log.weight_left }})</span
+                >
+            </td>
+            <td class="{{ log.action | lower }}">{{ log.action }}</td>
+            <td>{{ log.logged_at.strftime('%Y-%m-%d %I:%M %p') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td
+                colspan="6"
+                style="
+                    text-align: center;
+                    color: var(--placeholder-color);
+                    padding: 20px;
+                "
+            >
+                You have no waste or consumption logs recorded yet.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<section class="pagination reveal-bottom" style="transition-delay: 0.3s">
+    <button class="prev-btn">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Previous</span>
+    </button>
+    <span class="page-info">Page 1</span>
+    <button class="next-btn">
+        <span>Next</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+</section>
+
+<script src="{{ url_for('static', filename='js/user/waste_logs.js') }}"></script>
+{% endblock %}

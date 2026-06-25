@@ -1,0 +1,175 @@
+{% extends "guest/guest.html" %} {% block title %} Home {% endblock %} {% block
+content %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/guest/index.css') }}"
+/>
+
+<section class="hero reveal-left">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content reveal-right">
+        <h1 class="brand-title">{{system_settings.system_name}}</h1>
+        <div class="subtitle-wrapper">
+            <div class="subtitle-line"></div>
+            <h2 class="brand-subtitle">FOOD | MANAGED</h2>
+            <div class="subtitle-line"></div>
+        </div>
+        <p class="hero-description">{{system_settings.system_tagline}}</p>
+    </div>
+
+    <div class="custom-shape-divider-bottom">
+        <svg
+            data-name="Layer 1"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1200 120"
+            preserveAspectRatio="none"
+        >
+            <path
+                d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+                class="shape-fill"
+                opacity="0.3"
+            ></path>
+            <path
+                d="M1200,120H0V71.51C213.62,106.84,402.73,115.65,582.49,94.39C775.38,71.53,959.05,25.86,1200,0V120Z"
+                class="shape-fill"
+            ></path>
+        </svg>
+    </div>
+</section>
+
+<section class="sdgs">
+    <div class="section-header reveal-bottom">
+        <div class="line"></div>
+        <h2>Aligned SDGs</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="sdg-cards">
+        <div class="card sdg2 reveal-bottom" style="transition-delay: 0.1s">
+            <h3>SDG 2: Zero Hunger</h3>
+            <p>
+                Cibus contributes to SDG 2 by reducing food waste and improving
+                food management. By helping users track their food inventory and
+                providing alerts for expiration dates, Cibus promotes
+                responsible consumption and helps ensure that food is used
+                efficiently, ultimately contributing to the goal of achieving
+                zero hunger.
+            </p>
+        </div>
+        <div class="card sdg11 reveal-bottom" style="transition-delay: 0.3s">
+            <h3>SDG 11: Sustainable Cities and Communities</h3>
+            <p>
+                Cibus supports SDG 11 by promoting sustainable food management
+                practices that can be adopted in urban settings. By reducing
+                food waste and encouraging responsible consumption, Cibus helps
+                create more sustainable cities and communities where resources
+                are used efficiently and waste is minimized.
+            </p>
+        </div>
+        <div class="card sdg12 reveal-bottom" style="transition-delay: 0.5s">
+            <h3>SDG 12: Responsible Consumption and Production</h3>
+            <p>
+                Cibus directly contributes to SDG 12 by providing tools and
+                insights that encourage responsible consumption and production.
+                By helping users manage their food inventory, track waste
+                patterns, and make informed decisions, Cibus promotes
+                sustainable consumption habits and supports the goal of
+                responsible production and consumption.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="benefits">
+    <div class="benefits-container reveal-bottom">
+        <h2>System Benefits</h2>
+
+        <div class="benefit-item reveal-right" style="transition-delay: 0.1s">
+            <h3>1. It Reduces Food Waste</h3>
+            <p>
+                Food waste is a significant issue globally, with millions of
+                tons of edible food being discarded each year. This not only
+                represents a loss of resources but also contributes to
+                environmental degradation and economic inefficiency. Many
+                individuals and businesses struggle to effectively manage their
+                food inventory, leading to unnecessary waste and missed
+                opportunities for savings. The lack of awareness and tools to
+                track food usage and expiration dates further exacerbates the
+                problem, making it difficult for people to make informed
+                decisions about their food consumption and waste reduction
+                efforts. Addressing this issue requires a comprehensive solution
+                that empowers users to take control of their food management and
+                make sustainable choices.
+            </p>
+        </div>
+        <div class="benefit-item reveal-right" style="transition-delay: 0.2s">
+            <h3>2. It Saves Money</h3>
+            <p>
+                By reducing food waste, Cibus helps users save money on their
+                food purchases. The platform's smart tracking and expiry alerts
+                ensure that users consume their food before it spoils, leading
+                to significant cost savings over time. Additionally, the
+                data-driven waste analytics provided by Cibus allow users to
+                identify patterns in their food waste, enabling them to make
+                informed decisions about their purchasing habits and further
+                reduce unnecessary expenses. By optimizing food management and
+                minimizing waste, Cibus empowers users to save money while also
+                contributing to a more sustainable future.
+            </p>
+        </div>
+        <div class="benefit-item reveal-right" style="transition-delay: 0.3s">
+            <h3>3. It Improves Food Management</h3>
+            <p>
+                Cibus provides users with a comprehensive solution for managing
+                their food inventory. The platform's smart tracking features
+                allow users to monitor their food items in real-time, ensuring
+                that they are aware of what they have and when it needs to be
+                consumed. This level of visibility helps users make informed
+                decisions about their food consumption and reduces the
+                likelihood of waste due to forgotten or overlooked items.
+                Additionally, Cibus's data-driven waste analytics provide
+                insights into users' food waste patterns, allowing them to
+                identify areas for improvement and make adjustments to their
+                food management practices. By enhancing food management, Cibus
+                helps users optimize their resources and contribute to a more
+                sustainable food system.
+            </p>
+        </div>
+        <div class="benefit-item reveal-right" style="transition-delay: 0.4s">
+            <h3>4. It Enhances Sustainability</h3>
+            <p>
+                Cibus helps users make more sustainable choices by providing
+                them with the tools and information they need to reduce their
+                food waste. The platform's data-driven insights enable users to
+                understand their consumption patterns and make informed
+                decisions about their food purchasing and preparation habits. By
+                promoting sustainable practices, Cibus contributes to a more
+                environmentally friendly food system and helps users reduce
+                their carbon footprint. Additionally, by minimizing food waste,
+                Cibus helps conserve resources such as water and energy that are
+                used in food production, further enhancing sustainability
+                efforts. Through its comprehensive approach to food management,
+                Cibus empowers users to take meaningful action towards a more
+                sustainable future.
+            </p>
+        </div>
+        <div class="benefit-item reveal-right" style="transition-delay: 0.5s">
+            <h3>5. It Provides Data-Driven Insights</h3>
+            <p>
+                Cibus's data-driven waste analytics provide users with valuable
+                insights into their food waste patterns, enabling them to make
+                informed decisions about their purchasing and consumption
+                habits. These insights help users identify areas for improvement
+                and develop strategies to reduce their food waste, ultimately
+                contributing to a more sustainable future. By understanding
+                their waste patterns, users can optimize their food management
+                practices, save money, and make more environmentally conscious
+                choices. Cibus's data-driven approach empowers users to take
+                control of their food waste and make a positive impact on the
+                planet.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

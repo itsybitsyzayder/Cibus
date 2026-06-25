@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            {% block title %}{% endblock %} | {{system_settings.system_name}}
+        </title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/guest/style.css') }}"
+        />
+        <link
+            rel="shortcut icon"
+            href="{{ url_for('static', filename='images/logo.png') }}"
+            type="image/x-icon"
+        />
+        <script
+            src="https://kit.fontawesome.com/cfba8e65a0.js"
+            crossorigin="anonymous"
+        ></script>
+    </head>
+    <body>
+        <header>
+            <div class="logo">
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="Logo"
+                />
+                <h2>{{system_settings.system_name}}</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="{{ url_for('guest_routes.home') }}">Home</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('guest_routes.about') }}">About</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('guest_routes.help') }}">Help</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('guest_routes.contact') }}"
+                            >Contact</a
+                        >
+                    </li>
+                    <li>
+                        <a href="{{ url_for('guest_routes.report') }}"
+                            >Report</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+            <div class="buttons">
+                <button class="login-btn">Login</button>
+                <button class="signup-btn">Sign Up</button>
+            </div>
+        </header>
+
+        <main>{% block content %} {% endblock %}</main>
+
+        <footer>
+            <div class="information">
+                <div class="logo">
+                    <img
+                        src="{{ url_for('static', filename='images/logo.png') }}"
+                        alt="Logo"
+                    />
+                    <h2>{{system_settings.system_name}}</h2>
+                </div>
+                <p class="description">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
+                    do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+                <div class="socials">
+                    <a href=""><i class="fa-brands fa-facebook"></i></a>
+                    <a href=""><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href=""><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <p class="copyright">
+                    &copy; 2026 {{system_settings.system_name}}. All rights
+                    reserved.
+                </p>
+            </div>
+
+            <div class="links">
+                <div class="footer-columns">
+                    <div class="resources footer-col">
+                        <h1>Resources</h1>
+                        <nav>
+                            <ul>
+                                <li>
+                                    <a href="{{ url_for('guest_routes.home') }}"
+                                        >Home</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('guest_routes.about') }}"
+                                        >About</a
+                                    >
+                                </li>
+                                <li>
+                                    <a href="{{ url_for('guest_routes.help') }}"
+                                        >Help</a
+                                    >
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <div class="contact footer-col">
+                        <h1>Contact</h1>
+                        <nav>
+                            <ul>
+                                <li>
+                                    <a
+                                        href="{{ url_for('guest_routes.contact') }}"
+                                        >Contact</a
+                                    >
+                                </li>
+                                <li>
+                                    <a href="#" id="openFeedback">Feedback</a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('guest_routes.report') }}"
+                                        >Report a bug</a
+                                    >
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="terms">
+                    <nav>
+                        <ul>
+                            <li>
+                                <a href="#" id="openPrivacy">Privacy Policy</a>
+                            </li>
+                            <li>
+                                <a href="#" id="openTerms">Terms of Service</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </footer>
+
+        <div class="modal-overlay" id="loginModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title">Login to your account</h3>
+                <form id="mainLoginForm">
+                    <span
+                        id="loginError"
+                        style="
+                            color: red;
+                            font-size: 12px;
+                            margin-bottom: 10px;
+                            display: block;
+                            text-align: center;
+                        "
+                    ></span>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required />
+                    </div>
+                    <div class="forgot-pass">
+                        <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Login
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <span>Don't have an account?</span>
+                    <a href="#" id="switchToSignup">Create one.</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="signupModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title">Create an account</h3>
+                <form id="mainSignupForm">
+                    <span
+                        id="signupError"
+                        style="
+                            color: red;
+                            font-size: 12px;
+                            margin-bottom: 10px;
+                            display: block;
+                            text-align: center;
+                        "
+                    ></span>
+                    <span
+                        id="signupSuccess"
+                        style="
+                            color: green;
+                            font-size: 12px;
+                            margin-bottom: 10px;
+                            display: block;
+                            text-align: center;
+                        "
+                    ></span>
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="signupConfirm" required />
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Sign Up
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <span>Already have an account?</span>
+                    <a href="#" id="switchToLogin">Login.</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="sendCodeModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Enter your email
+                </h3>
+                <form id="sendCodeForm">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" required />
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Send Code
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="verificationModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Enter the code sent to your email.
+                </h3>
+                <form id="verificationForm">
+                    <div class="code-inputs">
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                        <input
+                            type="text"
+                            maxlength="1"
+                            class="code-box"
+                            required
+                        />
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Enter Code
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="resetPasswordModal">
+            <div class="modal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Change your password
+                </h3>
+                <form id="resetPasswordForm">
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" required />
+                    </div>
+                    <button type="submit" class="modal-submit-btn">
+                        Reset Password
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="successModal">
+            <div class="modal-box">
+                <i
+                    class="fa-solid fa-xmark close-modal"
+                    id="closeSuccessModal"
+                ></i>
+                <h3
+                    class="modal-title"
+                    style="text-align: left; margin-bottom: 10px"
+                >
+                    Successfully changed password
+                </h3>
+                <p class="modal-description">
+                    Your password has been changed successfully! You may now
+                    login with your new password.
+                </p>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="feedbackModal">
+            <div class="modal-box feedback-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="feedback-title">Share your feedback</h3>
+                <p class="feedback-description">
+                    We read every response and use it to improve.
+                </p>
+
+                <div class="star-rating">
+                    <i class="fa-regular fa-star" data-value="1"></i>
+                    <i class="fa-regular fa-star" data-value="2"></i>
+                    <i class="fa-regular fa-star" data-value="3"></i>
+                    <i class="fa-regular fa-star" data-value="4"></i>
+                    <i class="fa-regular fa-star" data-value="5"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="privacyModal">
+            <div class="modal-box legal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Privacy Policy
+                </h3>
+                <div class="legal-content">
+                    <h4>1. Information We Collect</h4>
+                    <p>
+                        At Cibus, we collect information that you provide
+                        directly to us, such as when you create an account,
+                        update your profile, use our interactive features, or
+                        communicate with us. This may include your name, email
+                        address, and food inventory data.
+                    </p>
+
+                    <h4>2. How We Use Your Information</h4>
+                    <p>
+                        We use the information we collect to provide, maintain,
+                        and improve our services, as well as to develop new
+                        features. Your data helps us generate personalized
+                        analytics and recommendations to reduce food waste.
+                    </p>
+
+                    <h4>3. Information Sharing and Disclosure</h4>
+                    <p>
+                        We do not share your personal information with third
+                        parties except as described in this policy, such as with
+                        vendors, consultants, and other service providers who
+                        need access to such information to carry out work on our
+                        behalf.
+                    </p>
+
+                    <h4>4. Data Security</h4>
+                    <p>
+                        We take reasonable measures to help protect information
+                        about you from loss, theft, misuse, unauthorized access,
+                        disclosure, alteration, and destruction.
+                    </p>
+
+                    <h4>5. Contact Us</h4>
+                    <p>
+                        If you have any questions about this Privacy Policy,
+                        please contact us at cibuscompany@gmail.com.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="termsModal">
+            <div class="modal-box legal-box">
+                <i class="fa-solid fa-xmark close-modal"></i>
+                <h3 class="modal-title" style="text-align: left">
+                    Terms of Service
+                </h3>
+                <div class="legal-content">
+                    <h4>1. Acceptance of Terms</h4>
+                    <p>
+                        By accessing or using the Cibus platform, you agree to
+                        be bound by these Terms. If you do not agree to all the
+                        terms and conditions, then you may not access the
+                        service.
+                    </p>
+
+                    <h4>2. User Accounts</h4>
+                    <p>
+                        You are responsible for safeguarding the password that
+                        you use to access the service and for any activities or
+                        actions under your password. You agree not to disclose
+                        your password to any third party.
+                    </p>
+
+                    <h4>3. Acceptable Use</h4>
+                    <p>
+                        You agree not to use the service to post or transmit any
+                        material which is or may be infringing on intellectual
+                        property rights, harassing, threatening, false,
+                        misleading, or otherwise unlawful.
+                    </p>
+
+                    <h4>4. Termination</h4>
+                    <p>
+                        We may terminate or suspend access to our service
+                        immediately, without prior notice or liability, for any
+                        reason whatsoever, including without limitation if you
+                        breach the Terms.
+                    </p>
+
+                    <h4>5. Changes to Terms</h4>
+                    <p>
+                        We reserve the right, at our sole discretion, to modify
+                        or replace these Terms at any time. What constitutes a
+                        material change will be determined at our sole
+                        discretion.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script src="{{ url_for('static', filename='js/guest/index.js') }}"></script>
+</html>

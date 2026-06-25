@@ -1,0 +1,111 @@
+{% extends "admin/admin.html" %} {% block title %} Dashboard {% endblock %} {%
+block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin/dashboard.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h2>Admin Dashboard</h2>
+    <select id="timeFilter" class="filter-dropdown">
+        <option value="month">This Year (Monthly)</option>
+        <option value="week">This Week (Daily)</option>
+    </select>
+</section>
+
+<section class="cards reveal-bottom" style="transition-delay: 0.1s">
+    <div class="card card-blue">
+        <div class="icon-wrapper"><i class="fa-solid fa-user-group"></i></div>
+        <div class="card-content">
+            <h2>Total Users</h2>
+            <p>{{ total_users }}</p>
+        </div>
+    </div>
+    <div class="card card-green">
+        <div class="icon-wrapper"><i class="fa-solid fa-burger"></i></div>
+        <div class="card-content">
+            <h2>Food Entries</h2>
+            <p>{{ food_entries }}</p>
+        </div>
+    </div>
+    <div class="card card-red">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-dumpster-fire"></i>
+        </div>
+        <div class="card-content">
+            <h2>Waste Recorded</h2>
+            <p>{{ waste_recorded }}</p>
+        </div>
+    </div>
+    <div class="card card-yellow">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-ticket-simple"></i>
+        </div>
+        <div class="card-content">
+            <h2>Tickets</h2>
+            <p>{{ open_tickets }}</p>
+        </div>
+    </div>
+    <div class="card" style="background-color: #8b5cf6">
+        <div class="icon-wrapper"><i class="fa-solid fa-star"></i></div>
+        <div class="card-content">
+            <h2>User Satisfaction</h2>
+            <p>
+                {{ avg_rating }}
+                <span style="font-size: 12px">({{ total_feedbacks }})</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="charts reveal-bottom" style="transition-delay: 0.2s">
+    <div class="chart-container">
+        <div class="chart-header">
+            <h2>Monthly Waste Trends</h2>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="monthlyTrendsChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="activity-section reveal-bottom" style="transition-delay: 0.3s">
+    <h2>System Activity Summary</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Details</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_activities %}
+                <tr>
+                    <td>{{ log.user.full_name }}</td>
+                    <td>{{ log.user.email }}</td>
+                    <td style="font-weight: 600; color: var(--main-color)">
+                        {{ log.action_details }}
+                    </td>
+                    <td>{{ log.timestamp.strftime('%Y-%m-%d %I:%M %p') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No recent activity.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script id="chart-data" type="application/json">
+    {{ chart_data | tojson | safe }}
+</script>
+<script src="{{ url_for('static', filename='js/admin/dashboard.js') }}"></script>
+
+{% endblock %}

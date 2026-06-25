@@ -1,0 +1,161 @@
+{% extends "user/user.html" %} {% block title %} Dashboard {% endblock %} {%
+block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/user/dashboard.css') }}"
+/>
+
+<section class="cards reveal-bottom">
+    <div class="card card-blue reveal-bottom" style="transition-delay: 0.1s">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <div class="card-content">
+            <h2>Total Food Items</h2>
+            <p>{{ total_items }}</p>
+        </div>
+    </div>
+
+    <div class="card card-yellow reveal-bottom" style="transition-delay: 0.2s">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <div class="card-content">
+            <h2>Expiring soon</h2>
+            <p>{{ expiring_soon }}</p>
+        </div>
+    </div>
+
+    <div class="card card-red reveal-bottom" style="transition-delay: 0.3s">
+        <i class="fa-solid fa-trash-can"></i>
+        <div class="card-content">
+            <h2>Waste Percentage</h2>
+            <p>{{ waste_percentage }}%</p>
+        </div>
+    </div>
+</section>
+
+<section class="top reveal-bottom" style="transition-delay: 0.1s">
+    {% if daily_tip %}
+    <div
+        class="reveal-bottom"
+        style="
+            background-color: var(--main-color-light);
+            border-left: 5px solid var(--main-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        "
+    >
+        <h3
+            style="
+                color: var(--main-color);
+                font-family: &quot;Poppins&quot;, sans-serif;
+                margin-bottom: 5px;
+            "
+        >
+            <i class="fa-solid fa-lightbulb"></i> Tip of the Day: {{
+            daily_tip.title }}
+        </h3>
+        <p
+            style="
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 14px;
+                color: var(--text-color);
+            "
+        >
+            {{ daily_tip.description }}
+        </p>
+    </div>
+    {% endif %}
+</section>
+
+<section class="tracker reveal-bottom" style="transition-delay: 0.4s">
+    <section class="countdown">
+        <div class="tracker-header">
+            <h2>Countdown Timer</h2>
+            <span
+                ><a
+                    href="{{ url_for('user_routes.expiry_tracker') }}"
+                    style="text-decoration: none; color: var(--main-color)"
+                    >See more</a
+                ></span
+            >
+        </div>
+        <div class="cards-tracker" style="overflow-x: auto">
+            {% for item in expiring_items %}
+            <div class="card-tracker reveal-left" style="min-width: 200px">
+                <img
+                    src="{{ url_for('static', filename='images/vegetables.jpg') }}"
+                    alt="Food"
+                />
+                <div class="card-tracker-content">
+                    <p><b>{{ item.name }}</b> | {{ item.category.name }}</p>
+                    <span
+                        class="status {% if item.days_left < 0 %}red-status{% else %}orange-status{% endif %}"
+                    >
+                        {% if item.days_left < 0 %}Expired{% else %}Expires in
+                        {{ item.days_left }} days{% endif %}
+                    </span>
+                </div>
+            </div>
+            {% else %}
+            <p style="padding: 20px; color: var(--placeholder-color)">
+                No items expiring soon.
+            </p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="expiring-soon">
+        <div class="tracker-header">
+            <h2>Expiring Soon</h2>
+            <span
+                ><a
+                    href="{{ url_for('user_routes.expiry_tracker') }}"
+                    style="text-decoration: none; color: var(--main-color)"
+                    >See more</a
+                ></span
+            >
+        </div>
+        <div class="cards-tracker">
+            {% for item in expiring_items[:3] %}
+            <div
+                class="card-tracker reveal-right"
+                style="transition-delay: 0.1s"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/vegetables.jpg') }}"
+                    alt="Vegetables"
+                />
+                <div class="card-tracker-content">
+                    <p><b>{{ item.name }} |</b> {{ item.category.name }}</p>
+                    <span class="status red-status">
+                        {% if item.days_left < 0 %}Expired{% else %}Expires in
+                        {{ item.days_left }} days{% endif %}
+                    </span>
+                </div>
+            </div>
+            {% else %}
+            <p style="padding: 20px; color: var(--placeholder-color)">
+                No items currently close to expiration.
+            </p>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+
+<section class="charts reveal-bottom" style="transition-delay: 0.5s">
+    <div class="chart-container reveal-bottom" style="transition-delay: 0.2s">
+        <h2>Weekly Food Waste Trend</h2>
+        <canvas id="weeklyChart"></canvas>
+    </div>
+
+    <div class="chart-container reveal-bottom" style="transition-delay: 0.4s">
+        <h2>Monthly Waste Trend</h2>
+        <canvas id="monthlyChart"></canvas>
+    </div>
+</section>
+
+<script id="chart-data" type="application/json">
+    {{ chart_data | tojson | safe }}
+</script>
+<script src="{{ url_for('static', filename='js/user/dashboard.js') }}"></script>
+{% endblock %}

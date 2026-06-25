@@ -1,0 +1,48 @@
+{% extends "admin/admin.html" %} 
+{% block title %} System Configuration | Cibus {% endblock %} 
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/settings.css') }}" />
+
+<section class="top reveal-bottom">
+    <h2>System Configuration</h2>
+</section>
+
+<section class="settings-container reveal-bottom" style="transition-delay: 0.1s">
+    <div class="settings-card">
+        <form id="settingsForm">
+            <div class="settings-grid">
+                <div class="settings-column">
+                    <h3>Configure System</h3>
+                    <div class="input-group">
+                        <input type="text" id="systemName" value="{{ system_settings.system_name }}" placeholder="System Name" required />
+                    </div>
+                    <div class="input-group">
+                        <textarea id="systemTagline" rows="5" placeholder="System Tagline" required>{{ system_settings.system_tagline }}</textarea>
+                    </div>
+                </div>
+                <div class="settings-column">
+                    <h3>Notification & Threshold Settings</h3>
+                    <div class="input-group">
+                        <input type="number" id="expiryThreshold" value="{{ system_settings.expiry_threshold }}" placeholder="Near Expiry Countdown (Days)" required />
+                    </div>
+                    <div class="input-group">
+                        <select id="maintenanceMode" class="custom-select" required>
+                            <option value="disabled" {% if system_settings.get('maintenance_mode') != 'enabled' %}selected{% endif %}>Disabled</option>
+                            <option value="enabled" {% if system_settings.get('maintenance_mode') == 'enabled' %}selected{% endif %}>Enabled</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="datetime-local" id="maintenanceTime" value="{{ system_settings.get('maintenance_time', '') }}" placeholder="Date and Time" />
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn-save-settings">
+                Save Changes
+            </button>
+        </form>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/admin/settings.js') }}"></script>
+{% endblock %}

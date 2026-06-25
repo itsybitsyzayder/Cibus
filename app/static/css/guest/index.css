@@ -1,0 +1,246 @@
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition:
+        opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(100px);
+    transition:
+        opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-bottom {
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+        opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.active,
+.reveal-right.active,
+.reveal-bottom.active {
+    opacity: 1;
+    transform: translate(0);
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    background: url("../../images/hero-bg.png") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px 100px;
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    color: var(--white-color);
+}
+
+.custom-shape-divider-bottom {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: 3;
+}
+
+.custom-shape-divider-bottom svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 80px;
+    transform: rotateY(180deg);
+}
+
+.custom-shape-divider-bottom .shape-fill {
+    fill: var(--bg-color);
+}
+
+.brand-title {
+    font-family: "Poppins", sans-serif;
+    color: var(--main-color);
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 15px;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.subtitle-line {
+    height: 1px;
+    width: 150px;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.brand-subtitle {
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hero-description {
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.sdgs {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+.section-header .line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--placeholder-color);
+    opacity: 0.5;
+}
+
+.section-header h2 {
+    padding: 0 20px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 22px;
+}
+
+.sdg-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.card {
+    flex: 1;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.card p {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.sdg2 {
+    background-color: #dfac44;
+}
+.sdg11 {
+    background-color: #f69623;
+}
+.sdg12 {
+    background-color: #b5842f;
+}
+
+.benefits {
+    padding: 20px 40px 80px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.benefits-container {
+    background-color: #0c7757;
+    border-radius: 16px;
+    padding: 50px;
+    width: 100%;
+    max-width: 1000px;
+    color: var(--white-color);
+}
+
+.benefits-container h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.benefit-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.benefit-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.benefit-item:first-of-type {
+    padding-top: 0;
+}
+
+.benefit-item h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.benefit-item p {
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.9;
+}

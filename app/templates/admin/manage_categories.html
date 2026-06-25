@@ -1,0 +1,204 @@
+{% extends "admin/admin.html" %} {% block title %} Manage Categories {% endblock
+%} {% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin/manage_categories.css') }}"
+/>
+
+<section class="top reveal-bottom" style="transition-delay: 0.3s">
+    <h2>Manage Categories</h2>
+
+    <div class="right-controls">
+        <button class="btn-add-category" id="openAddCategoryModal">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Category</span>
+        </button>
+    </div>
+</section>
+
+<section class="controls-row reveal-bottom" style="transition-delay: 0.1s">
+    <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+            type="text"
+            placeholder="Search categories..."
+            id="searchCategory"
+        />
+    </div>
+    <select id="sortFilter" class="filter-dropdown">
+        <option value="default">Default Sort</option>
+        <option value="highest">Highest Linked Items</option>
+        <option value="lowest">Lowest Linked Items</option>
+    </select>
+</section>
+
+<table class="reveal-bottom" style="transition-delay: 0.2s">
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Total Items Linked</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cat in categories %}
+        <tr data-count="{{ cat.count }}">
+            <td>{{ cat.name }}</td>
+            <td>{{ cat.count }}</td>
+            <td class="table-actions">
+                <button
+                    class="icon-btn delete btn-delete-category"
+                    data-id="{{ cat.id }}"
+                >
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No categories found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<section class="paginations reveal-bottom" style="transition-delay: 0.3s">
+    <button class="prev-btn">Previous</button>
+    <span class="page-info">Page 1</span>
+    <button class="next-btn">Next</button>
+</section>
+
+<div class="modal-overlay" id="addCategoryModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left">Add Category</h3>
+        <form id="addCategoryForm">
+            <div class="input-group">
+                <label>Category Name</label>
+                <input
+                    type="text"
+                    id="newCategoryName"
+                    placeholder="Enter category name"
+                    required
+                />
+            </div>
+            <button
+                type="submit"
+                class="btn-primary"
+                style="width: 100%; margin-top: 15px"
+            >
+                Add Category
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="viewCategoryModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left">View Category</h3>
+        <form>
+            <div class="input-group">
+                <label>Category Name</label>
+                <input
+                    type="text"
+                    value="Category 1"
+                    readonly
+                    style="background-color: #f9fafb; cursor: not-allowed"
+                />
+            </div>
+            <div class="input-group">
+                <label>Total Items Linked</label>
+                <input
+                    type="text"
+                    value="5"
+                    readonly
+                    style="background-color: #f9fafb; cursor: not-allowed"
+                />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="editCategoryModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left">Edit Category</h3>
+        <form>
+            <div class="input-group">
+                <label>Category Name</label>
+                <input type="text" value="Category 1" required />
+            </div>
+            <button
+                type="button"
+                class="btn-primary"
+                style="width: 100%; margin-top: 15px"
+            >
+                Save Changes
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3
+            class="modal-title"
+            style="text-align: center; color: var(--red-color)"
+        >
+            Delete Confirmation
+        </h3>
+        <p
+            style="
+                text-align: center;
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 14px;
+                color: var(--body-text-color);
+                margin-bottom: 25px;
+            "
+        >
+            Are you sure you want to delete this item? This action cannot be
+            undone.
+        </p>
+        <div style="display: flex; gap: 15px">
+            <button
+                type="button"
+                class="close-modal-btn"
+                style="
+                    flex: 1;
+                    padding: 12px;
+                    border-radius: 10px;
+                    border: 1px solid #d1d5db;
+                    background: #fff;
+                    cursor: pointer;
+                    font-family: &quot;Inter&quot;, sans-serif;
+                    font-weight: 600;
+                "
+            >
+                Cancel
+            </button>
+            <button
+                type="button"
+                style="
+                    flex: 1;
+                    padding: 12px;
+                    border-radius: 10px;
+                    border: none;
+                    background: var(--red-color);
+                    color: #fff;
+                    cursor: pointer;
+                    font-family: &quot;Inter&quot;, sans-serif;
+                    font-weight: 600;
+                "
+            >
+                Delete
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin/manage_categories.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,261 @@
+{% extends "admin/admin.html" %} {% block title %} Manage Users {% endblock %}
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin/manage_users.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h2>Manage Users</h2>
+    <button class="add-user-btn">
+        <i class="fa-solid fa-plus"></i>
+        <span>Add User</span>
+    </button>
+</section>
+
+<section class="search-filter reveal-bottom" style="transition-delay: 0.1s">
+    <input type="text" placeholder="Search users..." id="searchInput" />
+    <div style="display: flex; gap: 10px">
+        <select id="roleFilter" class="filter-dropdown">
+            <option value="all">All Roles</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+        </select>
+        <select id="statusFilter" class="filter-dropdown">
+            <option value="all">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+    </div>
+</section>
+
+<table class="reveal-bottom" style="transition-delay: 0.2s">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr
+            data-role="{{ u.role | lower }}"
+            data-status="{{ u.status | lower }}"
+        >
+            <td>{{ u.full_name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role | capitalize }}</td>
+            <td
+                class="{% if u.status == 'active' %}user-active{% else %}user-inactive{% endif %}"
+            >
+                {{ u.status | capitalize }}
+            </td>
+            <td>
+                <button
+                    class="view btn-view-user"
+                    data-id="{{ u.user_id }}"
+                    data-name="{{ u.full_name }}"
+                    data-email="{{ u.email }}"
+                    data-role="{{ u.role }}"
+                    data-status="{{ u.status }}"
+                >
+                    View
+                </button>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No users found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<section class="paginations reveal-bottom" style="transition-delay: 0.3s">
+    <button class="prev-btn">Previous</button>
+    <span class="page-info">Page 1</span>
+    <button class="next-btn">Next</button>
+</section>
+
+<div class="modal-overlay" id="addUserModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left; margin-bottom: 20px">
+            Add User
+        </h3>
+        <form id="addUserForm" enctype="multipart/form-data">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" required />
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" required />
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required />
+            </div>
+            <div class="input-group" style="margin-bottom: 25px">
+                <label>Role</label>
+                <select class="role-select" name="role" required>
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="admin">Admin</option>
+                    <option value="user">User</option>
+                </select>
+            </div>
+            <label
+                class="modal-action-btn"
+                style="
+                    margin-bottom: 10px;
+                    display: block;
+                    text-align: center;
+                    cursor: pointer;
+                    color: white;
+                "
+            >
+                Add Profile Picture
+                <input
+                    type="file"
+                    name="profile_picture"
+                    accept="image/*"
+                    style="display: none"
+                />
+            </label>
+            <button type="submit" class="modal-action-btn">Add User</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="viewActiveUserModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left; margin-bottom: 20px">
+            User Information
+        </h3>
+        <form id="editActiveUserForm" enctype="multipart/form-data">
+            <input type="hidden" name="user_id" id="activeUserId" />
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" required />
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" required />
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Leave blank to keep current password"
+                />
+            </div>
+            <div class="input-group" style="margin-bottom: 25px">
+                <label>Role</label>
+                <select class="role-select" name="role" required>
+                    <option value="admin">Admin</option>
+                    <option value="user">User</option>
+                </select>
+            </div>
+
+            <label
+                class="modal-action-btn"
+                style="
+                    margin-bottom: 10px;
+                    display: block;
+                    text-align: center;
+                    cursor: pointer;
+                    color: white;
+                "
+            >
+                Edit Profile Picture
+                <input
+                    type="file"
+                    name="profile_picture"
+                    accept="image/*"
+                    style="display: none"
+                />
+            </label>
+
+            <div class="split-actions">
+                <button type="submit" class="split-btn btn-save">
+                    Save Changes
+                </button>
+                <button type="button" class="split-btn btn-deactivate">
+                    Deactivate User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="viewInactiveUserModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left; margin-bottom: 20px">
+            User Information
+        </h3>
+        <form id="editInactiveUserForm" enctype="multipart/form-data">
+            <input type="hidden" name="user_id" id="inactiveUserId" />
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" required />
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" required />
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Leave blank to keep current password"
+                />
+            </div>
+            <div class="input-group" style="margin-bottom: 25px">
+                <label>Role</label>
+                <select class="role-select" name="role" required>
+                    <option value="admin">Admin</option>
+                    <option value="user">User</option>
+                </select>
+            </div>
+
+            <label
+                class="modal-action-btn"
+                style="
+                    margin-bottom: 10px;
+                    display: block;
+                    text-align: center;
+                    cursor: pointer;
+                    color: white;
+                "
+            >
+                Edit Profile Picture
+                <input
+                    type="file"
+                    name="profile_picture"
+                    accept="image/*"
+                    style="display: none"
+                />
+            </label>
+
+            <div class="split-actions">
+                <button type="submit" class="split-btn btn-save">
+                    Save Changes
+                </button>
+                <button type="button" class="split-btn btn-activate">
+                    Activate User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin/manage_users.js') }}"></script>
+{% endblock %}

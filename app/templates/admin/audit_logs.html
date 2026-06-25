@@ -1,0 +1,63 @@
+{% extends "admin/admin.html" %} {% block title %} Audit Logs {% endblock %} {%
+block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin/audit_logs.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h2>Audit Logs</h2>
+</section>
+
+<section class="controls-row reveal-bottom" style="transition-delay: 0.1s">
+    <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+            type="text"
+            placeholder="Search audit logs..."
+            id="searchAudit"
+        />
+    </div>
+    <select id="sortFilter" class="filter-dropdown">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+    </select>
+</section>
+
+<table class="reveal-bottom" style="transition-delay: 0.2s">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Details</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.user.full_name }}</td>
+            <td>{{ log.user.email }}</td>
+            <td class="status-detail" style="color: var(--main-color)">
+                {{ log.action_details }}
+            </td>
+            <td>{{ log.timestamp.strftime('%Y-%m-%d %I:%M %p') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No audit logs recorded yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<section class="paginations reveal-bottom" style="transition-delay: 0.3s">
+    <button class="prev-btn">Previous</button>
+    <span class="page-info">Page 1</span>
+    <button class="next-btn">Next</button>
+</section>
+
+<script src="{{ url_for('static', filename='js/admin/audit_logs.js') }}"></script>
+
+{% endblock %}

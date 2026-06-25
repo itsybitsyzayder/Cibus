@@ -1,0 +1,265 @@
+{% extends "admin/admin.html" %} {% block title %} Support Tickets {% endblock
+%} {% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin/support_tickets.css') }}"
+/>
+
+<section class="top reveal-bottom">
+    <h2>Support Tickets</h2>
+</section>
+
+<section class="controls-row reveal-bottom" style="transition-delay: 0.1s">
+    <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search tickets..." id="searchTicket" />
+    </div>
+    <select id="statusFilter" class="filter-dropdown">
+        <option value="all">All Tickets</option>
+        <option value="open">Open</option>
+        <option value="pending">Pending</option>
+        <option value="resolved">Resolved</option>
+    </select>
+</section>
+
+<table class="reveal-bottom" style="transition-delay: 0.2s">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Date Submitted</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ticket in tickets %}
+        <tr data-status="{{ ticket.status | lower }}">
+            <td>
+                {{ ticket.user.full_name if ticket.user_id else
+                ticket.guest_name }}
+            </td>
+            <td>
+                {{ ticket.user.email if ticket.user_id else ticket.guest_email
+                }}
+            </td>
+            <td>{{ ticket.subject }}</td>
+            <td>
+                <span class="status-pill {{ ticket.status|lower }}"
+                    >{{ ticket.status }}</span
+                >
+            </td>
+            <td>{{ ticket.created_at.strftime('%Y-%m-%d') }}</td>
+            <td class="table-actions">
+                <button
+                    class="icon-btn view btn-view-ticket"
+                    data-name="{{ ticket.user.full_name if ticket.user_id else ticket.guest_name }}"
+                    data-email="{{ ticket.user.email if ticket.user_id else ticket.guest_email }}"
+                    data-subject="{{ ticket.subject }}"
+                    data-status="{{ ticket.status }}"
+                    data-message="{{ ticket.message | escape }}"
+                    data-attachment="{{ ticket.attachment if ticket.attachment else '' }}"
+                >
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+                <button
+                    class="icon-btn edit btn-edit-ticket"
+                    data-id="{{ ticket.ticket_id }}"
+                    data-status="{{ ticket.status|lower }}"
+                >
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button
+                    class="icon-btn delete btn-delete-ticket"
+                    data-id="{{ ticket.ticket_id }}"
+                >
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No support tickets found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<section class="paginations reveal-bottom" style="transition-delay: 0.3s">
+    <button class="prev-btn">Previous</button>
+    <span class="page-info">Page 1 of 5</span>
+    <button class="next-btn">Next</button>
+</section>
+
+<div class="modal-overlay" id="viewTicketModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left">View Ticket</h3>
+        <form>
+            <div class="input-group">
+                <label>User</label>
+                <input
+                    type="text"
+                    id="viewTicketName"
+                    readonly
+                    style="background-color: #f9fafb"
+                />
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input
+                    type="text"
+                    id="viewTicketEmail"
+                    readonly
+                    style="background-color: #f9fafb"
+                />
+            </div>
+            <div class="input-group">
+                <label>Subject</label>
+                <input
+                    type="text"
+                    id="viewTicketSubject"
+                    readonly
+                    style="background-color: #f9fafb"
+                />
+            </div>
+            <div class="input-group">
+                <label>Status</label>
+                <input
+                    type="text"
+                    id="viewTicketStatus"
+                    readonly
+                    style="background-color: #f9fafb"
+                />
+            </div>
+            <div class="input-group">
+                <label>Message</label>
+                <textarea
+                    id="viewTicketMessage"
+                    rows="4"
+                    readonly
+                    style="
+                        background-color: #f9fafb;
+                        padding: 12px;
+                        border-radius: 10px;
+                        border: 1px solid #d1d5db;
+                        width: 100%;
+                        resize: none;
+                        font-family: &quot;Inter&quot;, sans-serif;
+                    "
+                ></textarea>
+            </div>
+            <div
+                class="input-group"
+                id="attachmentGroup"
+                style="display: none; margin-top: 10px"
+            >
+                <label>Attachment</label>
+                <a
+                    id="viewTicketAttachment"
+                    href="#"
+                    target="_blank"
+                    style="
+                        color: var(--blue-color);
+                        font-family: &quot;Inter&quot;, sans-serif;
+                        font-size: 14px;
+                        text-decoration: underline;
+                    "
+                    >View Uploaded File</a
+                >
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="editTicketModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3 class="modal-title" style="text-align: left">Edit Ticket Status</h3>
+        <form id="editTicketForm">
+            <input type="hidden" id="editTicketId" />
+            <div class="input-group">
+                <label>Status</label>
+                <select
+                    class="custom-select"
+                    id="editTicketStatusSelect"
+                    required
+                >
+                    <option value="Open">Open</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+            <button
+                type="submit"
+                class="btn-primary"
+                style="width: 100%; margin-top: 15px"
+            >
+                Save Changes
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <i class="fa-solid fa-xmark close-modal"></i>
+        <h3
+            class="modal-title"
+            style="text-align: center; color: var(--red-color)"
+        >
+            Delete Confirmation
+        </h3>
+        <p
+            style="
+                text-align: center;
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 14px;
+                color: var(--body-text-color);
+                margin-bottom: 25px;
+            "
+        >
+            Are you sure you want to delete this item? This action cannot be
+            undone.
+        </p>
+        <div style="display: flex; gap: 15px">
+            <button
+                type="button"
+                class="close-modal-btn"
+                style="
+                    flex: 1;
+                    padding: 12px;
+                    border-radius: 10px;
+                    border: 1px solid #d1d5db;
+                    background: #fff;
+                    cursor: pointer;
+                    font-family: &quot;Inter&quot;, sans-serif;
+                    font-weight: 600;
+                "
+            >
+                Cancel
+            </button>
+            <button
+                type="button"
+                style="
+                    flex: 1;
+                    padding: 12px;
+                    border-radius: 10px;
+                    border: none;
+                    background: var(--red-color);
+                    color: #fff;
+                    cursor: pointer;
+                    font-family: &quot;Inter&quot;, sans-serif;
+                    font-weight: 600;
+                "
+            >
+                Delete
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin/support_tickets.js') }}"></script>
+{% endblock %}

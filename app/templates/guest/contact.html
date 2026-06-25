@@ -1,0 +1,58 @@
+{% extends "guest/guest.html" %} {% block title %} Contact {% endblock %} {%
+block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/guest/contact.css') }}"
+/>
+
+<section class="container reveal-bottom">
+    <h2 class="reveal-bottom" style="transition-delay: 0.1s">
+        Contact Information
+    </h2>
+    <div class="contact-details">
+        <div class="contact-left reveal-left" style="transition-delay: 0.2s">
+            <div class="address">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>
+                    <span>Address:</span> A Tanco Dr, Maraouy, Lipa City,
+                    Batangas
+                </p>
+            </div>
+            <div class="email">
+                <i class="fa-solid fa-envelope"></i>
+                <p><span>Email:</span> contact.cibus.company@gmail.com</p>
+            </div>
+        </div>
+        <div class="contact-right reveal-right" style="transition-delay: 0.3s">
+            <div class="phone">
+                <i class="fa-solid fa-phone"></i>
+                <p><span>Phone:</span> +63 912 345 6789</p>
+            </div>
+        </div>
+    </div>
+
+    <span class="contact-message reveal-bottom" style="transition-delay: 0.4s"
+        >We're open for any suggestion, have a chat, or share your
+        concerns.</span
+    >
+
+    <form
+        class="form-container reveal-bottom"
+        id="contactForm"
+        style="transition-delay: 0.5s"
+    >
+        <h2>Write Us</h2>
+
+        <div class="inputs">
+            <input type="text" placeholder="Name" />
+            <input type="email" placeholder="Email" />
+        </div>
+
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+{% endblock %}

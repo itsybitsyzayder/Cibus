@@ -1,0 +1,89 @@
+{% extends "user/user.html" %} {% block title %} Analytics {% endblock %} {%
+block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/user/analytics.css') }}"
+/>
+
+<section class="introduction reveal-bottom">
+    <h1>Analytics & Insights</h1>
+    <select id="timeFilter" class="filter-dropdown">
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+    </select>
+</section>
+
+<section class="cards reveal-bottom" style="transition-delay: 0.2s">
+    <div class="card card-purple reveal-bottom" style="transition-delay: 0.1s">
+        <i class="fa-solid fa-ranking-star"></i>
+        <div class="card-content">
+            <h2>Most Wasted Category</h2>
+            <p>{{ most_wasted_cat }} - {{ cat_percentage }}% of your waste</p>
+        </div>
+    </div>
+
+    <div class="card card-blue reveal-bottom" style="transition-delay: 0.2s">
+        <i class="fa-solid fa-arrow-trend-up"></i>
+        <div class="card-content">
+            <h2>Peak Waste Days</h2>
+            <p>{{ peak_day }}</p>
+        </div>
+    </div>
+
+    <div
+        class="card card-dark-green reveal-bottom"
+        style="transition-delay: 0.3s"
+    >
+        <i class="fa-solid fa-leaf"></i>
+        <div class="card-content">
+            <h2>SDG Impact</h2>
+            <p>You've successfully consumed {{ saved_items }} items</p>
+        </div>
+    </div>
+</section>
+
+<section class="charts top-charts reveal-bottom" style="transition-delay: 0.4s">
+    <div class="chart-container">
+        <div class="chart-header">
+            <h2>Waste vs. Consumed Ratio</h2>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="wasteConsumedChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-header">
+            <h2>Waste in Different Categories</h2>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="categoryWasteChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section
+    class="charts bottom-charts reveal-bottom"
+    style="transition-delay: 0.5s"
+>
+    <div class="chart-container">
+        <div class="chart-header">
+            <h2>Waste Over Time | Weekly</h2>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="canvas-wrapper canvas-line">
+            <canvas id="weeklyWasteChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<script id="chart-data" type="application/json">
+    {{ chart_data | tojson | safe }}
+</script>
+
+<script src="{{ url_for('static', filename='js/user/analytics.js') }}"></script>
+
+{% endblock %}

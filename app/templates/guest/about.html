@@ -1,0 +1,109 @@
+{% extends "guest/guest.html" %} {% block title %} About {% endblock %} {% block
+content %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/guest/about.css') }}"
+/>
+
+<section class="hero reveal-bottom">
+    <h2>Rethinking How We Manage Food</h2>
+    <p>
+        At Cibus, we believe that managing food waste is not just an
+        environmental imperative but also a business opportunity. Our platform
+        empowers users to make informed decisions about their food inventory,
+        reducing waste and saving money. By leveraging technology and
+        data-driven insights, we aim to create a more sustainable and efficient
+        food ecosystem for everyone. Join us on our mission to transform the way
+        we manage food and make a positive impact on the planet.
+    </p>
+</section>
+
+<section class="problem">
+    <img
+        src="{{ url_for('static', filename='images/vegetables.jpg') }}"
+        alt="Image"
+        class="reveal-left"
+    />
+    <div class="description-problem reveal-right">
+        <h2>The Problem</h2>
+        <p>
+            Food waste is a significant issue globally, with millions of tons of
+            edible food being discarded each year. This not only represents a
+            loss of resources but also contributes to environmental degradation
+            and economic inefficiency. Many individuals and businesses struggle
+            to effectively manage their food inventory, leading to unnecessary
+            waste and missed opportunities for savings. The lack of awareness
+            and tools to track food usage and expiration dates further
+            exacerbates the problem, making it difficult for people to make
+            informed decisions about their food consumption and waste reduction
+            efforts. Addressing this issue requires a comprehensive solution
+            that empowers users to take control of their food management and
+            make sustainable choices.
+        </p>
+    </div>
+</section>
+
+<section class="solution">
+    <div class="section-header reveal-bottom">
+        <div class="line"></div>
+        <h2>Aligned SDGs</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="solution-cards">
+        <div class="card reveal-bottom" style="transition-delay: 0.1s">
+            <i class="fa-solid fa-crosshairs"></i>
+            <h2>Smart Tracking & Expiry Alerts</h2>
+            <p>
+                Our platform uses advanced algorithms to track food inventory in
+                real time, allowing users to monitor every item from the moment
+                it is stored until it is consumed or removed. It automatically
+                organizes food based on category, quantity, storage date, and
+                estimated shelf life to maintain accurate and up-to-date
+                records. The system sends timely alerts for items approaching
+                their expiry dates, helping users prioritize consumption, plan
+                meals more efficiently, and avoid unnecessary spoilage.
+            </p>
+        </div>
+
+        <div class="card reveal-bottom" style="transition-delay: 0.3s">
+            <i class="fa-brands fa-think-peaks"></i>
+            <h2>Data-Driven Waste Analytics</h2>
+            <p>
+                Our platform provides comprehensive waste analytics that allows
+                users to clearly understand their food waste patterns over time
+                by tracking what items are frequently discarded, how often waste
+                occurs, and which categories of food are most affected. It
+                processes this data into easy-to-read insights that highlight
+                inefficiencies in storage, purchasing, and consumption habits.
+                By identifying recurring waste trends and problem areas, the
+                system helps users make informed, data-driven decisions.
+            </p>
+        </div>
+
+        <div class="card reveal-bottom" style="transition-delay: 0.5s">
+            <i class="fa-solid fa-earth-asia"></i>
+            <h2>Promoting Sustainable Habits</h2>
+            <p>
+                Our platform encourages users to adopt sustainable practices by
+                providing practical tips, educational resources, and community
+                support that guide them toward more environmentally friendly
+                choices in their daily lives. It offers suggestions on how to
+                reduce food waste, store food properly, reuse leftovers, and
+                make smarter purchasing decisions that lower environmental
+                impact. By combining guidance, awareness, and social support,
+                the platform helps users build eco-conscious habits.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="banner reveal-bottom">
+    <h1>Ready to reduce your footprint?</h1>
+    <div class="buttons">
+        <button class="login-btn2">Login</button>
+        <button class="signup-btn2">Sign Up</button>
+    </div>
+</section>
+
+{% endblock %}
